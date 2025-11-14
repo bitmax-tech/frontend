@@ -1,0 +1,1921 @@
+r
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bitmaxchain</title>
+  <link rel="icon" href="assets/WhatsApp_Image_2025-06-28_at_16.43.40_a9148dc5-removebg-preview.png" type="image/png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <style>
+    :root {
+      --bg-primary: #1c1c24;
+      --bg-secondary: rgba(42, 42, 54, 0.9);
+      --text-primary: #e0e0e0;
+      --text-secondary: #a0a0b0;
+      --accent-gold: #d4af37;
+      --accent-gold-hover: #b8972f;
+      --card-bg: linear-gradient(135deg, rgba(42, 42, 54, 0.9), rgba(58, 58, 74, 0.9));
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      --border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      -webkit-overflow-scrolling: touch;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-blend-mode: overlay;
+      background-color: rgba(28, 28, 36, 0.85);
+      transition: background-image 1.5s ease-in-out;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+
+    main {
+      flex: 1 0 auto;
+      padding-top: 6rem;
+      min-height: calc(100vh - 6rem);
+    }
+
+    .header {
+      background: var(--bg-secondary);
+      border-bottom: var(--border);
+      padding: 1.25rem 2rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .header.scrolled {
+      transform: translateY(-10px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(90deg, var(--accent-gold), #f0c05a);
+      color: #1c1c24;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.4);
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: 0.6s;
+    }
+
+    .btn-gold:hover::after {
+      left: 100%;
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      background: linear-gradient(90deg, var(--accent-gold-hover), var(--accent-gold));
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-action {
+      background: transparent;
+      color: var(--text-primary);
+      border: 2px solid var(--accent-gold);
+      padding: 0.85rem 2rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-action:hover {
+      background: var(--accent-gold);
+      color: #1c1c24;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+    }
+
+    .btn-copy {
+      background: #2a2a36;
+      color: var(--text-primary);
+      border: var(--border);
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-copy:hover {
+      background: #3a3a4a;
+      transform: translateY(-2px);
+    }
+
+    .balance-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .balance-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .promo-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .promo-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .coin-card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: var(--border);
+    }
+
+    .coin-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .coin-icon {
+      width: 28px;
+      height: 28px;
+      margin-right: 1rem;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      margin: 12% auto;
+      padding: 2rem;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: var(--border);
+      opacity: 0;
+      transform: translateY(-40px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .modal.active .modal-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-content input,
+    .modal-content select {
+      background: #2a2a36;
+      border: var(--border);
+      color: var(--text-primary);
+      padding: 0.85rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      width: 100%;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .modal-content input:focus,
+    .modal-content select:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    }
+
+    .address-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #2a2a36;
+      padding: 0.85rem;
+      border-radius: 10px;
+      border: var(--border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 50%;
+      left: 50%;
+      transform: translate(-50%, 50%);
+      background: var(--accent-gold);
+      color: #1c1c24;
+      padding: 1rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transition: all 0.5s ease;
+      z-index: 2000;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      max-width: 90%;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 40%);
+    }
+
+    .toast.error {
+      background: #ef4444;
+      color: #fff;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      color: var(--accent-gold);
+      letter-spacing: 0.75px;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .nav-link {
+      color: var(--text-primary);
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-link:hover {
+      color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    .nav-link.active {
+      color: var(--accent-gold);
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.25);
+    }
+
+    .testimonial-card {
+      background: var(--card-bg);
+      padding: 1.75rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: var(--border);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .investment-card {
+      background: var(--card-bg);
+      padding: 1.75rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border: var(--border);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .investment-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .profile-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: var(--border);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .profile-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding: 0.75rem;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .profile-icon {
+      color: var(--accent-gold);
+      font-size: 1.3rem;
+    }
+
+    .activity-list {
+      margin-top: 2rem;
+      max-height: 300px;
+      overflow-y: auto;
+      padding-right: 0.75rem;
+    }
+
+    .activity-item {
+      background: #2a2a36;
+      padding: 1rem;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      border: var(--border);
+    }
+
+    #homepage, #dashboard, #profile {
+      display: none;
+    }
+
+    #homepage.active, #dashboard.active, #profile.active {
+      display: block;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-secondary);
+      padding: 4rem 2rem;
+      z-index: 99;
+      flex-direction: column;
+      gap: 1.25rem;
+      animation: slideIn 0.4s ease-in-out;
+    }
+
+    .mobile-menu.active {
+      display: flex;
+    }
+
+    @media (max-width: 640px) {
+      .hamburger {
+        display: block;
+      }
+      #auth-nav {
+        display: none;
+      }
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(0); }
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 2rem;
+      color: var(--text-primary);
+      transition: color 0.3s ease;
+      z-index: 101;
+    }
+
+    .hamburger:hover {
+      color: var(--accent-gold);
+    }
+
+    footer {
+      background: var(--bg-secondary);
+      border-top: var(--border);
+      padding: 2rem;
+      text-align: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow);
+    }
+
+    footer p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin: 0.75rem 0;
+    }
+
+    footer a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: var(--accent-gold-hover);
+    }
+
+    .error-text {
+      color: #ef4444;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      justify-content: center;
+    }
+
+    .onboarding-step {
+      background: #2a2a36;
+      padding: 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border: var(--border);
+      transition: transform 0.3s ease;
+    }
+
+    .onboarding-step:hover {
+      transform: translateY(-3px);
+    }
+
+    .spinner {
+      display: none;
+      border: 3px solid var(--accent-gold);
+      border-top: 3px solid transparent;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      animation: spin 0.9s linear infinite;
+      margin: 0 auto;
+    }
+
+    .spinner.active {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .performance-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: var(--border);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .performance-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .performance-metric h3 {
+      color: var(--accent-gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .performance-metric p {
+      color: var(--text-primary);
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
+
+    .policy-note {
+      margin: 2rem auto;
+      max-width: 800px;
+    }
+
+    .policy-card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border-left: 6px solid var(--accent-gold);
+      transition: transform 0.3s ease;
+    }
+
+    .policy-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .policy-card p {
+      margin: 0;
+      font-weight: 600;
+      color: var(--accent-gold);
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .header {
+        padding: 1rem 1.25rem;
+      }
+
+      .container {
+        padding: 0 1rem;
+      }
+
+      .nav-container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      #auth-nav {
+        display: none;
+      }
+
+      .mobile-menu .nav-link {
+        padding: 1rem;
+        font-size: 1rem;
+        text-align: center;
+        border-bottom: var(--border);
+        border-radius: 8px;
+      }
+
+      .mobile-menu .nav-link:last-child {
+        border-bottom: none;
+      }
+
+      .btn-gold, .btn-action {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.95rem;
+        max-width: 100%;
+      }
+
+      .btn-copy {
+        padding: 0.3rem 0.75rem;
+        font-size: 0.8rem;
+      }
+
+      .balance-card, .promo-card, .profile-card, .performance-card {
+        width: 100%;
+        margin: 0.75rem 0;
+        padding: 1.5rem;
+      }
+
+      .coin-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
+        padding: 1rem;
+      }
+
+      .coin-icon {
+        width: 24px;
+        height: 24px;
+      }
+
+      .modal-content {
+        margin: 20% auto;
+        padding: 1.5rem;
+        max-width: 95%;
+      }
+
+      .modal-content input, .modal-content select {
+        font-size: 0.9rem;
+        padding: 0.75rem;
+      }
+
+      .modal-content button {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      h1 { font-size: 1.75rem; }
+      h2 { font-size: 1.5rem; }
+      h3 { font-size: 1.25rem; }
+      p, .text-lg { font-size: 0.95rem; }
+
+      .investment-card, .testimonial-card, .performance-card {
+        padding: 1.25rem;
+      }
+
+      .investment-card button {
+        padding: 0.75rem 1.5rem;
+        max-width: 100%;
+      }
+
+      .text-center.mb-6 .flex {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .button-group {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      #username-display {
+        font-size: 0.9rem;
+      }
+
+      footer p {
+        font-size: 0.9rem;
+      }
+
+      .activity-list {
+        max-height: 250px;
+      }
+
+      .activity-item {
+        font-size: 0.85rem;
+      }
+
+      .performance-metric h3 {
+        font-size: 1.5rem;
+      }
+
+      .performance-metric p {
+        font-size: 1.1rem;
+      }
+
+      .policy-card p {
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-link {
+        font-size: 0.9rem;
+        padding: 0.5rem 0.75rem;
+      }
+
+      .btn-gold, .btn-action {
+        font-size: 0.9rem;
+        padding: 0.6rem 1.25rem;
+      }
+
+      .btn-copy {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.6rem;
+      }
+
+      .modal-content {
+        margin: 25% auto;
+      }
+
+      h1 { font-size: 1.5rem; }
+      h2 { font-size: 1.25rem; }
+      h3 { font-size: 1.1rem; }
+      footer p { font-size: 0.85rem; }
+      .activity-item { font-size: 0.8rem; }
+      .performance-metric h3 { font-size: 1.25rem; }
+      .performance-metric p { font-size: 1rem; }
+      .policy-card p { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-container">
+      <div class="flex items-center">
+        <img src="assets/WhatsApp_Image_2025-06-28_at_16.43.40_a9148dc5-removebg-preview.png" alt="Bitmaxchain Logo" class="h-10 mr-3">
+        <h1 class="text-2xl font-bold">Bitmaxchain</h1>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hamburger" onclick="toggleMobileMenu()">☰</span>
+        <div id="auth-nav">
+          <span class="nav-link active" onclick="App.showSection('homepage')">Home</span>
+          <span class="nav-link" onclick="App.checkAuth('dashboard')">Dashboard</span>
+          <span class="nav-link" onclick="App.checkAuth('profile')">Profile</span>
+          <span class="nav-link" onclick="App.openModal('login-modal', 'Log In')">Log In</span>
+          <span class="nav-link" onclick="App.openModal('signup-modal', 'Sign Up')">Sign Up</span>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="mobile-menu">
+      <span class="nav-link" onclick="App.showSection('homepage'); toggleMobileMenu()">Home</span>
+      <span class="nav-link" onclick="App.checkAuth('dashboard'); toggleMobileMenu()">Dashboard</span>
+      <span class="nav-link" onclick="App.checkAuth('profile'); toggleMobileMenu()">Profile</span>
+      <span class="nav-link" onclick="App.openModal('login-modal', 'Log In'); toggleMobileMenu()">Log In</span>
+      <span class="nav-link" onclick="App.openModal('signup-modal', 'Sign Up'); toggleMobileMenu()">Sign Up</span>
+    </div>
+  </header>
+
+  <main class="container mx-auto p-6">
+    <section id="homepage" class="active">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl mb-6">Welcome to Bitmaxchain</h2>
+        <p class="text-lg text-secondary max-w-3xl mx-auto">
+          Discover Bitmaxchain, your premier destination for cryptocurrency investment and trading. Our platform combines cutting-edge technology with a user-centric design, offering secure, transparent, and lucrative opportunities to grow your wealth. Join our global community and embark on a journey to financial success.
+        </p>
+      </div>
+      <div class="policy-note text-center mb-10">
+        <div class="policy-card">
+          <p class="text-base">
+            Enjoy fee-free transactions within Bitmaxchain; service charges apply only to external withdrawals.
+          </p>
+        </div>
+      </div>
+      <div class="text-center mb-10 flex gap-4 justify-center button-group" id="auth-buttons">
+        <button class="btn-gold" onclick="App.openModal('signup-modal', 'Sign Up')">Sign Up</button>
+        <button class="btn-gold" onclick="App.openModal('login-modal', 'Log In')">Log In</button>
+      </div>
+
+      <section class="mb-10">
+        <h2 class="text-2xl mb-6 text-center">Investment Plans</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="investment-card">
+            <h3 class="text-xl mb-3">Lite Plan</h3>
+            <p class="text-base">Invest $500</p>
+            <p class="text-base">Get $800 after 30 days</p>
+            <button class="btn-gold mt-3" onclick="App.checkAuth('dashboard')">Invest Now</button>
+          </div>
+          <div class="investment-card">
+            <h3 class="text-xl mb-3">Standard Plan</h3>
+            <p class="text-base">Invest $2,500</p>
+            <p class="text-base">Get $6,000 after 30 days</p>
+            <button class="btn-gold mt-3" onclick="App.checkAuth('dashboard')">Invest Now</button>
+          </div>
+          <div class="investment-card">
+            <h3 class="text-xl mb-3">Premium Plan</h3>
+            <p class="text-base">Invest $5,000 - $10,000</p>
+            <p class="text-base">Get 150% - 160% returns</p>
+            <button class="btn-gold mt-3" onclick="App.checkAuth('dashboard')">Invest Now</button>
+          </div>
+          <div class="investment-card">
+            <h3 class="text-xl mb-3">Elite Plan</h3>
+            <p class="text-base">Invest $50,000</p>
+            <p class="text-base">Get 250% returns</p>
+            <button class="btn-gold mt-3" onclick="App.checkAuth('dashboard')">Invest Now</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-2xl mb-6 text-center">What Our Clients Say</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="testimonial-card">
+            <p class="text-secondary text-base">"Bitmaxchain revolutionized my financial journey with exceptional returns from the Lite Plan."</p>
+            <p class="text-sm text-secondary mt-3">- Sarah M., New York</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="text-secondary text-base">"The Standard Plan delivered beyond expectations. Bitmaxchain is my trusted investment platform."</p>
+            <p class="text-sm text-secondary mt-3">- James T., London</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="text-secondary text-base">"Unparalleled ease of use and robust returns make Bitmaxchain a game-changer."</p>
+            <p class="text-sm text-secondary mt-3">- Aisha K., Dubai</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="text-secondary text-base">"The Premium Plan exceeded my expectations with outstanding results."</p>
+            <p class="text-sm text-secondary mt-3">- Michael B., Sydney</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="text-secondary text-base">"The Elite Plan gave me confidence to invest big, with phenomenal returns."</p>
+            <p class="text-sm text-secondary mt-3">- Priya S., Mumbai</p>
+          </div>
+          <div class="testimonial-card">
+            <p class="text-secondary text-base">"Top-notch support and robust security. I trust Bitmaxchain with my investments."</p>
+            <p class="text-sm text-secondary mt-3">- Carlos R., Miami</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="text-2xl mb-6 text-center">Our Performance</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="performance-card">
+            <div class="performance-metric">
+              <h3>Total Clients</h3>
+              <p id="total-customers">10,000+</p>
+            </div>
+          </div>
+          <div class="performance-card">
+            <div class="performance-metric">
+              <h3>Total Invested</h3>
+              <p id="total-invested">$50M+</p>
+            </div>
+          </div>
+          <div class="performance-card">
+            <div class="performance-metric">
+              <h3>Total Paid Out</h3>
+              <p id="total-paid">$75M+</p>
+            </div>
+          </div>
+          <div class="performance-card">
+            <div class="performance-metric">
+              <h3>Total Transactions</h3>
+              <p id="total-transactions">100,000+</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <section class="flex flex-wrap gap-6 mb-8">
+        <div class="balance-card flex-1 min-w-[100%] sm:min-w-[320px]">
+          <h2 class="text-xl mb-3">Total Balance</h2>
+          <p class="text-3xl font-bold" id="total-balance">$0.00</p>
+        </div>
+        <div class="promo-card flex-1 min-w-[100%] sm:min-w-[320px]">
+          <h2 class="text-xl mb-3">Promo Code</h2>
+          <input type="text" id="promo-code" placeholder="Enter promo code" class="bg-gray-700 text-white p-3 rounded w-full mb-4">
+          <button class="btn-gold w-full" onclick="App.activatePromo()">Activate</button>
+        </div>
+      </section>
+
+      <div class="button-group mb-8">
+        <button class="btn-action" onclick="App.checkAuth('dashboard') && App.openModal('deposit-modal', 'Deposit', 'BTC', App.depositAddresses.BTC)">
+          <span>💸</span> Deposit
+        </button>
+        <button class="btn-action" onclick="App.checkAuth('dashboard') && App.openModal('withdraw-modal', 'Withdraw')">
+          <span>🏧</span> Withdraw
+        </button>
+        <button class="btn-action" onclick="App.checkAuth('dashboard') && App.openModal('transfer-modal', 'Transfer')">
+          <span>🔄</span> Transfer
+        </button>
+      </div>
+
+      <div>
+        <div class="coin-card" data-coin="BTC">
+          <div class="flex items-center">
+            <img src="assets/bitcoin.png" alt="Bitcoin" class="coin-icon">
+            <span class="text-white cursor-pointer text-base" onclick="App.openModal('deposit-modal', 'BTC', 'BTC', 'bc1quz3s9xdnlfuq28r4pryqzrfaltusqk59rhl22r')">Bitcoin BTC</span>
+          </div>
+          <div>
+            <span class="text-secondary text-base" id="btc-amount">0.0000 BTC</span>
+            <span class="text-white ml-3 text-base" id="btc-balance">$0.00</span>
+          </div>
+        </div>
+        <div class="coin-card" data-coin="ETH">
+          <div class="flex items-center">
+            <img src="assets/ethereum.png" alt="Ethereum" class="coin-icon">
+            <span class="text-white cursor-pointer text-base" onclick="App.openModal('deposit-modal', 'ETH', 'ETH', '0xfCb6443d52BfC2952385dB03FEC682DB950Dac3b')">Ethereum ETH</span>
+          </div>
+          <div>
+            <span class="text-secondary text-base" id="eth-amount">0.0000 ETH</span>
+            <span class="text-white ml-3 text-base" id="eth-balance">$0.00</span>
+          </div>
+        </div>
+        <div class="coin-card" data-coin="XRP">
+          <div class="flex items-center">
+            <img src="assets/xrp.png" alt="XRP" class="coin-icon">
+            <span class="text-white cursor-pointer text-base" onclick="App.openModal('deposit-modal', 'XRP', 'XRP', 'rMChKmgNXahA7KYBFbQNj3HCZ3onzCX1g9')">XRP</span>
+          </div>
+          <div>
+            <span class="text-secondary text-base" id="xrp-amount">0.0000 XRP</span>
+            <span class="text-white ml-3 text-base" id="xrp-balance">$0.00</span>
+          </div>
+        </div>
+        <div class="coin-card" data-coin="TON">
+          <div class="flex items-center">
+            <img src="assets/ton.png" alt="TON" class="coin-icon">
+            <span class="text-white cursor-pointer text-base" onclick="App.openModal('deposit-modal', 'TON', 'TON', 'UQAKAmscVvWxY0BZMQzbBeDHtw_dXAtH0OKFR2nVIiqC0RFt')">TON</span>
+          </div>
+          <div>
+            <span class="text-secondary text-base" id="ton-amount">0.0000 TON</span>
+            <span class="text-white ml-3 text-base" id="ton-balance">$0.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="profile" class="hidden">
+      <div class="profile-card">
+        <h2 class="text-xl mb-4 text-center">Your Profile</h2>
+        <div class="grid grid-cols-1 gap-4">
+          <div class="profile-item">
+            <span class="profile-icon">🆔</span>
+            <p class="text-base"><strong>User ID:</strong> <span id="profile-user-id">N/A</span></p>
+          </div>
+          <div class="profile-item">
+            <span class="profile-icon">👤</span>
+            <p class="text-base"><strong>Username:</strong> <span id="profile-username">N/A</span></p>
+          </div>
+          <div class="profile-item">
+            <span class="profile-icon">📧</span>
+            <p class="text-base"><strong>Email:</strong> <span id="profile-email">N/A</span></p>
+          </div>
+          <div class="profile-item">
+            <span class="profile-icon">📅</span>
+            <p class="text-base"><strong>Member Since:</strong> <span id="profile-created">N/A</span></p>
+          </div>
+          <div class="profile-item">
+            <span class="profile-icon">🔗</span>
+            <p class="text-base"><strong>Referral Code:</strong> <span id="profile-referral">N/A</span> <button class="btn-copy ml-3" onclick="App.copyReferral()">Copy</button></p>
+          </div>
+          <div class="profile-item">
+            <span class="profile-icon">🔒</span>
+            <p class="text-base"><strong>2FA:</strong> <span id="profile-2fa">Not Enabled</span></p>
+          </div>
+        </div>
+        <div class="activity-list">
+          <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+          <div id="activity-list"></div>
+        </div>
+        <div class="text-center mt-4 button-group">
+          <button class="btn-gold w-full max-w-[250px]" onclick="App.openModal('profile-modal', 'Edit Profile')">Edit Profile</button>
+          <button class="btn-action w-full max-w-[250px]" onclick="App.logout()">Log Out</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Contact us: <a href="mailto:contact@bitmaxchain.online">contact@bitmaxchain.online</a></p>
+      <p>53 Hibbert Road, Hertfordshire, Luton, United Kingdom</p>
+      <p>Licensed in Luxembourg, United Kingdom, and United States</p>
+    </div>
+  </footer>
+
+  <div id="signup-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="signup-modal-title" class="text-xl mb-4">Sign Up</h2>
+      <div class="bg-gray-700 p-4 rounded mb-4">
+        <input type="text" id="signup-username" placeholder="Username" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+        <p id="username-error" class="error-text">Username must be at least 3 characters</p>
+        <input type="email" id="signup-email" placeholder="Email" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+        <p id="email-error" class="error-text">Please enter a valid email</p>
+        <input type="password" id="signup-password" placeholder="Password" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+        <p id="password-error" class="error-text">Password must be at least 6 characters</p>
+        <p class="text-secondary text-base">Password must be at least 6 characters.</p>
+      </div>
+      <button class="btn-gold mb-3 w-full" onclick="App.signup()">Sign Up</button>
+      <button class="bg-gray-600 px-4 py-3 rounded text-white hover:bg-gray-500 w-full" onclick="App.closeModal('signup-modal')">Close</button>
+    </div>
+  </div>
+
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="login-modal-title" class="text-xl mb-4">Log In</h2>
+      <div class="bg-gray-700 p-4 rounded mb-4">
+        <input type="email" id="login-email" placeholder="Email" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+        <input type="password" id="login-password" placeholder="Password" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+        <p class="text-secondary text-base text-right">
+          <a href="#" class="text-accent-gold hover:text-accent-gold-hover" onclick="App.openModal('forgot-password-modal', 'Password Recovery')">Forgot Password?</a>
+        </p>
+      </div>
+      <button class="btn-gold mb-3 w-full" onclick="App.login()">Log In</button>
+      <button class="bg-gray-600 px-4 py-3 rounded text-white hover:bg-gray-500 w-full" onclick="App.closeModal('login-modal')">Close</button>
+    </div>
+  </div>
+
+  <div id="forgot-password-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="forgot-password-modal-title" class="text-xl mb-4">Password Recovery</h2>
+      <div class="bg-gray-700 p-4 rounded mb-4">
+        <p class="text-secondary text-base mb-3">
+          For your security, Bitmaxchain handles password recovery through a secure, manual process. To reset your password, please send an email to 
+          <a href="mailto:contact@bitmaxchain.online" class="text-accent-gold hover:text-accent-gold-hover">contact@bitmaxchain.online</a> 
+          from your registered email address. Include your username and a brief explanation of your request.
+        </p>
+        <p class="text-secondary text-base">
+          Our support team will verify your identity and guide you through the password reset process. This ensures your account remains protected.
+        </p>
+      </div>
+      <button class="bg-gray-600 px-4 py-3 rounded text-white hover:bg-gray-500 w-full" onclick="App.closeModal('forgot-password-modal')">Close</button>
+    </div>
+  </div>
+
+  <div id="deposit-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="modal-title" class="text-xl mb-4">Deposit Details</h2>
+      <div class="bg-gray-700 p-4 rounded mb-4">
+        <select id="coin-select" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+          <option value="BTC">Bitcoin BTC</option>
+          <option value="ETH">Ethereum ETH</option>
+          <option value="XRP">XRP</option>
+          <option value="TON">TON</option>
+        </select>
+        <div class="address-container">
+          <p id="modal-address" class="text-secondary text-base flex-1 break-all"></p>
+          <button class="btn-copy" onclick="App.copyAddress()">Copy</button>
+        </div>
+        <p class="text-secondary text-base mt-3">Send amount to the address above. Balances update after 12 confirmations.</p>
+      </div>
+      <button class="bg-gray-600 px-4 py-3 rounded text-white hover:bg-gray-500 w-full" onclick="App.closeModal('deposit-modal')">Close</button>
+    </div>
+  </div>
+
+  <div id="withdraw-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="withdraw-modal-title" class="text-xl mb-4">Withdraw</h2>
+      <div class="bg-gray-700 p-4 rounded mb-4">
+        <select id="withdraw-coin-select" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+          <option value="BTC">Bitcoin BTC</option>
+          <option value="ETH">Ethereum ETH</option>
+          <option value="XRP">XRP</option>
+          <option value="TON">TON</option>
+        </select>
+        <input type="text" id="withdraw-address" placeholder="Withdrawal address" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+        <p id="withdraw-address-error" class="error-text">Please enter a valid address</p>
+        <input type="number" id="withdraw-amount" placeholder="Amount" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base" min="0" step="0.0001">
+        <p id="withdraw-amount-error" class="error-text">Please enter a valid amount</p>
+        <p class="text-secondary text-base">Ensure address is correct. Withdrawals process after verification.</p>
+      </div>
+      <div class="button-group">
+        <button id="withdraw-confirm-btn" class="btn-gold mb-3" onclick="App.processWithdraw()">
+          <span id="withdraw-btn-text">Confirm Withdrawal</span>
+          <span id="withdraw-spinner" class="spinner"></span>
+        </button>
+        <button class="bg-gray-600 px-4 py-3 rounded text-white hover:bg-gray-500" onclick="App.closeModal('withdraw-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="transfer-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="transfer-modal-title" class="text-xl mb-4">Transfer</h2>
+      <div class="bg-gray-700 p-4 rounded mb-4">
+        <select id="transfer-coin-select" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+          <option value="BTC">Bitcoin BTC</option>
+          <option value="ETH">Ethereum ETH</option>
+          <option value="XRP">XRP</option>
+          <option value="TON">TON</option>
+        </select>
+        <input type="text" id="transfer-address" placeholder="Recipient ID or email" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base">
+        <input type="number" id="transfer-amount" placeholder="Amount" class="bg-gray-600 text-white p-3 rounded w-full mb-3 text-base" min="0" step="0.0001">
+        <p class="text-secondary text-base">Transfers are instant within the platform.</p>
+        <p class="text-secondary text-base mt-3">Note: Transfers within Bitmaxchain are free, service charges apply to external withdrawals.</p>
+      </div>
+      <div class="button-group">
+        <button class="btn-gold mb-3" onclick="App.processTransfer()">Confirm Transfer</button>
+        <button class="bg-gray-600 px-4 py-3 rounded text-white hover:bg-gray-500" onclick="App.closeModal('transfer-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profile-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="profile-modal-title" class="text-xl mb-4">Edit Profile</h2>
+      <div class="mb-4">
+        <label for="username-input" class="block text-base mb-2">Username</label>
+        <input type="text" id="username-input" class="bg-gray-600 text-white p-3 rounded w-full text-base" placeholder="Enter username">
+        <p id="username-error" class="error-text">Username must be at least 3 characters</p>
+      </div>
+      <div class="text-center">
+        <button class="btn-gold w-full" onclick="App.validateProfile()">Save Changes</button>
+        <button class="bg-gray-600 px-4 py-3 rounded text-white hover:bg-gray-500 w-full mt-3" onclick="App.closeModal('profile-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="profile-confirm-modal" class="modal">
+    <div class="modal-content">
+      <h2 id="profile-confirm-modal-title" class="text-xl mb-4">Confirm Profile Changes</h2>
+      <p class="text-secondary text-base mb-4">Are you sure you want to save these changes?</p>
+      <div class="button-group">
+        <button class="btn-gold mb-3" onclick="App.saveProfile()">Confirm</button>
+        <button class="bg-gray-600 px-4 py-3 rounded text-white hover:bg-gray-500" onclick="App.closeModal('profile-confirm-modal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="onboarding-modal" class="modal">
+    <div class="modal-content">
+      <h2 class="text-xl mb-4">Welcome to Bitmaxchain!</h2>
+      <div class="onboarding-step">
+        <span>📊</span>
+        <p class="text-base">View your portfolio and track balances in the Dashboard.</p>
+      </div>
+      <div class="onboarding-step">
+        <span>💸</span>
+        <p class="text-base">Deposit, withdraw, or transfer crypto with ease.</p>
+      </div>
+      <div class="onboarding-step">
+        <span>👤</span>
+        <p class="text-base">Personalize your profile with a username, referral code, and activity tracking.</p>
+      </div>
+      <button class="btn-gold w-full" onclick="App.closeModal('onboarding-modal'); App.completeOnboarding()">Got It!</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite">
+    <span id="toast-icon"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script>
+  (function() {
+    // Initialize EmailJS with the public key
+    emailjs.init("hZpClPh6IJUzvKgyT");
+
+    // Background image rotation logic
+    const backgroundImages = [
+      'assets/11713.jpg',
+      'assets/38235.jpg',
+      'assets/3652.jpg'
+    ];
+    let currentImageIndex = 0;
+
+    function preloadImages(images) {
+      images.forEach(src => {
+        const img = new Image();
+        img.src = src;
+      });
+    }
+
+    function changeBackgroundImage() {
+      document.body.style.backgroundImage = `url(${backgroundImages[currentImageIndex]})`;
+      currentImageIndex = (currentImageIndex + 1) % backgroundImages.length;
+    }
+
+    // Preload images to prevent flickering
+    preloadImages(backgroundImages);
+
+    // Set initial background
+    changeBackgroundImage();
+
+    // Rotate background every 10 seconds
+    setInterval(changeBackgroundImage, 10000);
+
+    // Ensure background persists across section changes
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = ['homepage', 'dashboard', 'profile'];
+      sections.forEach(sectionId => {
+        document.getElementById(sectionId).addEventListener('transitionend', () => {
+          document.body.style.backgroundImage = `url(${backgroundImages[currentImageIndex]})`;
+        });
+      });
+    });
+  })();
+
+  const API_BASE_URL = 'https://backend-1-q95i.onrender.com/api';
+  const EMAILJS_SERVICE_ID = 'service_ksbhhr8';
+  const EMAILJS_WITHDRAWAL_TEMPLATE_ID = 'template_w0rx1q3';
+  const EMAILJS_TRANSFER_TEMPLATE_ID = 'template_1dnc0yf';
+
+  const App = {
+    depositAddresses: {
+      BTC: 'bc1quz3s9xdnlfuq28r4pryqzrfaltusqk59rhl22r',
+      ETH: '0xfCb6443d52BfC2952385dB03FEC682DB950Dac3b',
+      XRP: 'rMChKmgNXahA7KYBFbQNj3HCZ3onzCX1g9',
+      TON: 'UQAKAmscVvWxY0BZMQzbBeDHtw_dXAtH0OKFR2nVIiqC0RFt'
+    },
+    userProfile: { userId: null, username: null, email: null, created: null, referral: null, twoFA: false },
+    isAuthenticated: false,
+    isAdmin: false,
+    balances: { BTC: 0, ETH: 0, XRP: 0, TON: 0 },
+    balanceInterval: null,
+
+    generateUserId() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+        const r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+        return v.toString(16);
+      });
+    },
+
+    generateReferralCode() {
+      return 'REF-' + Math.random().toString(36).substr(2, 8).toUpperCase();
+    },
+
+    showSection(sectionId) {
+      const sections = ['homepage', 'dashboard', 'profile'];
+      sections.forEach(id => {
+        const section = document.getElementById(id);
+        const navLink = document.querySelector(`.nav-link[onclick="App.checkAuth('${id}')"]`) || 
+                       document.querySelector(`.nav-link[onclick="App.showSection('${id}')"]`);
+        if (id === sectionId) {
+          section.classList.add('active');
+          if (navLink) navLink.classList.add('active');
+          if (id === 'profile' && this.isAuthenticated) {
+            document.getElementById('profile-user-id').textContent = this.userProfile.userId || 'N/A';
+            document.getElementById('profile-username').textContent = this.userProfile.username || 'N/A';
+            document.getElementById('profile-email').textContent = this.userProfile.email || 'N/A';
+            document.getElementById('profile-created').textContent = this.userProfile.created || 'N/A';
+            document.getElementById('profile-referral').textContent = this.userProfile.referral || 'N/A';
+            document.getElementById('profile-2fa').textContent = this.userProfile.twoFA ? 'Enabled' : 'Not Enabled';
+            this.displayRecentActivity();
+          }
+        } else {
+          section.classList.remove('active');
+          if (navLink) navLink.classList.remove('active');
+        }
+      });
+      this.updateAuthUI();
+      if (sectionId === 'dashboard' && this.isAuthenticated) {
+        this.fetchBalance();
+        this.startBalanceRefresh();
+      } else {
+        this.stopBalanceRefresh();
+      }
+    },
+
+    checkAuth(sectionId) {
+      if (!this.isAuthenticated) {
+        this.showToast('Please log in to access this section', true);
+        this.openModal('login-modal', 'Log In');
+        return false;
+      }
+      this.showSection(sectionId);
+      return true;
+    },
+
+    updateAuthUI() {
+      const authNav = document.getElementById('auth-nav');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (this.isAuthenticated) {
+        authNav.innerHTML = `
+          <span class="nav-link ${document.getElementById('homepage').classList.contains('active') ? 'active' : ''}" onclick="App.showSection('homepage')">Home</span>
+          <span class="nav-link ${document.getElementById('dashboard').classList.contains('active') ? 'active' : ''}" onclick="App.checkAuth('dashboard')">Dashboard</span>
+          <span class="nav-link ${document.getElementById('profile').classList.contains('active') ? 'active' : ''}" onclick="App.checkAuth('profile')">Profile</span>
+          <span id="username-display" class="text-sm mr-1">${this.userProfile.username}</span>
+          <span class="nav-link" onclick="App.logout()">Log Out</span>
+        `;
+        mobileMenu.innerHTML = `
+          <span class="nav-link" onclick="App.showSection('homepage'); toggleMobileMenu()">Home</span>
+          <span class="nav-link" onclick="App.checkAuth('dashboard'); toggleMobileMenu()">Dashboard</span>
+          <span class="nav-link" onclick="App.checkAuth('profile'); toggleMobileMenu()">Profile</span>
+          <span id="username-display" class="text-sm mr-1">${this.userProfile.username}</span>
+          <span class="nav-link" onclick="App.logout(); toggleMobileMenu()">Log Out</span>
+        `;
+        document.getElementById('auth-buttons').style.display = 'none';
+      } else {
+        authNav.innerHTML = `
+          <span class="nav-link ${document.getElementById('homepage').classList.contains('active') ? 'active' : ''}" onclick="App.showSection('homepage')">Home</span>
+          <span class="nav-link" onclick="App.checkAuth('dashboard')">Dashboard</span>
+          <span class="nav-link" onclick="App.checkAuth('profile')">Profile</span>
+          <span class="nav-link" onclick="App.openModal('login-modal', 'Log In')">Log In</span>
+          <span class="nav-link" onclick="App.openModal('signup-modal', 'Sign Up')">Sign Up</span>
+        `;
+        mobileMenu.innerHTML = `
+          <span class="nav-link" onclick="App.showSection('homepage'); toggleMobileMenu()">Home</span>
+          <span class="nav-link" onclick="App.checkAuth('dashboard'); toggleMobileMenu()">Dashboard</span>
+          <span class="nav-link" onclick="App.checkAuth('profile'); toggleMobileMenu()">Profile</span>
+          <span class="nav-link" onclick="App.openModal('login-modal', 'Log In'); toggleMobileMenu()">Log In</span>
+          <span class="nav-link" onclick="App.openModal('signup-modal', 'Sign Up'); toggleMobileMenu()">Sign Up</span>
+        `;
+        document.getElementById('auth-buttons').style.display = 'flex';
+      }
+    },
+
+    openModal(modalId, title, coin = '', address = '') {
+      console.log(`Opening modal: ${modalId} with title: ${title}`);
+      const modal = document.getElementById(modalId);
+      if (!modal) {
+        console.error(`Modal ${modalId} not found`);
+        this.showToast(`Modal ${modalId} not found`, true);
+        return;
+      }
+      modal.style.display = 'block';
+      setTimeout(() => {
+        modal.classList.add('active');
+        console.log(`Modal ${modalId} activated`);
+        document.getElementById(modalId === 'deposit-modal' ? 'modal-title' : `${modalId}-title`).textContent = title;
+        if (modalId === 'deposit-modal') {
+          document.getElementById('coin-select').value = coin || 'BTC';
+          document.getElementById('modal-address').textContent = address || this.depositAddresses[coin || 'BTC'] || 'Address not available';
+        }
+        if (modalId === 'withdraw-modal') {
+          document.getElementById('withdraw-address-error').style.display = 'none';
+          document.getElementById('withdraw-amount-error').style.display = 'none';
+          document.getElementById('withdraw-confirm-btn').disabled = false;
+          document.getElementById('withdraw-btn-text').textContent = 'Confirm Withdrawal';
+          document.getElementById('withdraw-spinner').classList.remove('active');
+        }
+        if (modalId === 'profile-modal' && this.isAuthenticated) {
+          document.getElementById('username-input').value = this.userProfile.username || '';
+          document.getElementById('username-error').style.display = 'none';
+        }
+      }, 50);
+    },
+
+    closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.remove('active');
+      setTimeout(() => {
+        modal.style.display = 'none';
+        if (modalId === 'signup-modal') {
+          document.getElementById('signup-username').value = '';
+          document.getElementById('signup-email').value = '';
+          document.getElementById('signup-password').value = '';
+          document.getElementById('username-error').style.display = 'none';
+          document.getElementById('email-error').style.display = 'none';
+          document.getElementById('password-error').style.display = 'none';
+        } else if (modalId === 'login-modal') {
+          document.getElementById('login-email').value = '';
+          document.getElementById('login-password').value = '';
+        } else if (modalId === 'withdraw-modal') {
+          document.getElementById('withdraw-address').value = '';
+          document.getElementById('withdraw-amount').value = '';
+          document.getElementById('withdraw-address-error').style.display = 'none';
+          document.getElementById('withdraw-amount-error').style.display = 'none';
+          document.getElementById('withdraw-confirm-btn').disabled = false;
+          document.getElementById('withdraw-btn-text').textContent = 'Confirm Withdrawal';
+          document.getElementById('withdraw-spinner').classList.remove('active');
+        } else if (modalId === 'transfer-modal') {
+          document.getElementById('transfer-address').value = '';
+          document.getElementById('transfer-amount').value = '';
+        } else if (modalId === 'profile-modal') {
+          document.getElementById('username-input').value = this.userProfile.username || '';
+          document.getElementById('username-error').style.display = 'none';
+        }
+      }, 300);
+    },
+
+    copyAddress() {
+      const address = document.getElementById('modal-address').textContent;
+      navigator.clipboard.writeText(address).then(() => {
+        this.showToast('Address copied to clipboard!');
+      }).catch(() => {
+        this.showToast('Failed to copy address', true);
+      });
+    },
+
+    copyReferral() {
+      const referral = document.getElementById('profile-referral').textContent;
+      navigator.clipboard.writeText(referral).then(() => {
+        this.showToast('Referral code copied to clipboard!');
+      }).catch(() => {
+        this.showToast('Failed to copy referral code', true);
+      });
+    },
+
+    showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastMessage = document.getElementById('toast-message');
+      toastIcon.textContent = isError ? '✗' : '✔';
+      toastMessage.textContent = message;
+      toast.classList.toggle('error', isError);
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    },
+
+    async signup() {
+      const username = document.getElementById('signup-username').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const password = document.getElementById('signup-password').value.trim();
+      const usernameError = document.getElementById('username-error');
+      const emailError = document.getElementById('email-error');
+      const passwordError = document.getElementById('password-error');
+
+      usernameError.style.display = 'none';
+      emailError.style.display = 'none';
+      passwordError.style.display = 'none';
+
+      if (!username || username.length < 3) {
+        usernameError.textContent = 'Username must be at least 3 characters';
+        usernameError.style.display = 'block';
+        this.showToast('Invalid username', true);
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailError.textContent = 'Please enter a valid email';
+        emailError.style.display = 'block';
+        this.showToast('Invalid email', true);
+        return;
+      }
+      if (!password || password.length < 6) {
+        passwordError.textContent = 'Password must be at least 6 characters';
+        passwordError.style.display = 'block';
+        this.showToast('Invalid password', true);
+        return;
+      }
+
+      try {
+        const userId = this.generateUserId();
+        const referral = this.generateReferralCode();
+        const created = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const response = await fetch(`${API_BASE_URL}/signup/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId, username, email, password, created, referral })
+        });
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+        const data = await response.json();
+        console.log('Raw API response for /signup:', data);
+
+        if (data.success) {
+          this.userProfile = { userId, username, email, created, referral, twoFA: false };
+          this.isAuthenticated = true;
+          const storedUser = localStorage.getItem('bitmaxchainUser');
+          localStorage.removeItem('onboardingComplete');
+          this.updateAuthUI();
+          this.showToast('Signup successful!');
+          this.closeModal('signup-modal');
+          this.showSection('dashboard');
+          this.fetchBalance();
+          this.openModal('onboarding-modal', 'Welcome to Bitmaxchain!');
+        } else {
+          this.showToast(data.message || 'Signup failed', true);
+          if (data.message.includes('email')) {
+            emailError.textContent = data.message;
+            emailError.style.display = 'block';
+          } else if (data.message.includes('username')) {
+            usernameError.textContent = data.message;
+            usernameError.style.display = 'block';
+          }
+        }
+      } catch (error) {
+        console.error('Error during signup:', error);
+        this.showToast(`Signup failed: ${error.message || 'Network error'}`, true);
+      }
+    },
+
+    async login() {
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value.trim();
+
+      if (!email || !password) {
+        this.showToast('Please fill in all fields', true);
+        return;
+      }
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/login/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+        const data = await response.json();
+        console.log('Raw API response for /login:', data);
+
+        if (data.success) {
+          this.userProfile = { 
+            userId: data.userId, 
+            username: data.username, 
+            email, 
+            created: data.created || 'N/A', 
+            referral: data.referral || this.generateReferralCode(),
+            twoFA: data.twoFA || false 
+          };
+          this.isAuthenticated = true;
+          this.isAdmin = data.role === 'admin';
+          localStorage.setItem('bitmaxchainUser', JSON.stringify(this.userProfile));
+          this.updateAuthUI();
+          this.showToast('Login successful!');
+          this.closeModal('login-modal');
+          this.showSection('dashboard');
+          this.fetchBalance();
+          if (!localStorage.getItem('onboardingComplete')) {
+            this.openModal('onboarding-modal', 'Welcome to Bitmaxchain!');
+          }
+        } else {
+          this.showToast(data.message || 'Login failed', true);
+        }
+      } catch (error) {
+        console.error('Error during login:', error);
+        this.showToast(`Login failed: ${error.message || 'Network error'}`, true);
+      }
+    },
+
+    async fetchBalance() {
+      if (!this.isAuthenticated || !this.userProfile.email) return;
+      try {
+        const response = await fetch(`${API_BASE_URL}/balance/${this.userProfile.email}`);
+        if (!response.ok) throw new Error(`HTTP error! Status: ${response.status}`);
+        const data = await response.json();
+        console.log('Raw API response for /balance:', data);
+
+        if (data.success) {
+          const b = data.balance;
+          this.balances = {
+            BTC: Math.max(0, b.BTC),
+            ETH: Math.max(0, b.ETH),
+            XRP: Math.max(0, b.XRP),
+            TON: Math.max(0, b.TON)
+          };
+          localStorage.setItem('bitmaxchainBalance', JSON.stringify(this.balances));
+          this.displayBalance();
+        }
+      } catch (error) {
+        console.error('Error fetching balance:', error);
+      }
+    },
+
+    displayBalance() {
+      const total = this.balances.BTC + this.balances.ETH + this.balances.XRP + this.balances.TON;
+      document.getElementById('total-balance').textContent = '$' + total.toFixed(2);
+      document.getElementById('btc-amount').textContent = this.balances.BTC.toFixed(4) + ' BTC';
+      document.getElementById('eth-amount').textContent = this.balances.ETH.toFixed(4) + ' ETH';
+      document.getElementById('xrp-amount').textContent = this.balances.XRP.toFixed(4) + ' XRP';
+      document.getElementById('ton-amount').textContent = this.balances.TON.toFixed(4) + ' TON';
+      document.getElementById('btc-balance').textContent = '$' + this.balances.BTC.toFixed(2);
+      document.getElementById('eth-balance').textContent = '$' + this.balances.ETH.toFixed(2);
+      document.getElementById('xrp-balance').textContent = '$' + this.balances.XRP.toFixed(2);
+      document.getElementById('ton-balance').textContent = '$' + this.balances.TON.toFixed(2);
+    },
+
+    displayRecentActivity() {
+      const activities = [
+        { date: '2025-07-10', type: 'Deposit', details: '0.005 BTC', status: 'Confirmed' },
+        { date: '2025-07-09', type: 'Withdrawal', details: '0.1 ETH', status: 'Pending' },
+        { date: '2025-07-08', type: 'Transfer', details: '10 XRP to user123', status: 'Completed' }
+      ];
+      const activityList = document.getElementById('activity-list');
+      activityList.innerHTML = activities.map(activity => `
+        <div class="activity-item">
+          <p><strong>${activity.date}</strong>: ${activity.type} - ${activity.details} (${activity.status})</p>
+        </div>
+      `).join('');
+    },
+
+    logout() {
+      this.userProfile = { userId: null, username: null, email: null, created: null, referral: null, twoFA: false };
+      this.isAuthenticated = false;
+      this.isAdmin = false;
+      this.balances = { BTC: 0, ETH: 0, XRP: 0, TON: 0 };
+      localStorage.removeItem('bitmaxchainUser');
+      localStorage.removeItem('bitmaxchainBalance');
+      localStorage.removeItem('onboardingComplete');
+      this.stopBalanceRefresh();
+      this.updateAuthUI();
+      this.showSection('homepage');
+      this.showToast('Logged out successfully');
+      document.getElementById('username-input').value = '';
+    },
+
+    startBalanceRefresh() {
+      if (this.balanceInterval) clearInterval(this.balanceInterval);
+      if (this.isAuthenticated) {
+        this.balanceInterval = setInterval(() => {
+          if (document.getElementById('dashboard').classList.contains('active')) {
+            this.fetchBalance();
+          }
+        }, 30000);
+      }
+    },
+
+    stopBalanceRefresh() {
+      if (this.balanceInterval) {
+        clearInterval(this.balanceInterval);
+        this.balanceInterval = null;
+      }
+    },
+
+    async activatePromo() {
+      const promoCode = document.getElementById('promo-code').value.trim();
+      if (!promoCode) {
+        this.showToast('Please enter a promo code', true);
+        return;
+      }
+      try {
+        const response = await fetch(`${API_BASE_URL}/promo`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: promoCode })
+        });
+        const data = await response.json();
+        console.log('Raw API response for /promo:', data);
+        if (data.success) {
+          this.showToast(`Promo code ${promoCode} activated!`);
+          document.getElementById('promo-code').value = '';
+          this.fetchBalance();
+        } else {
+          this.showToast(data.message || 'Invalid promo code', true);
+        }
+      } catch (error) {
+        console.error('Error activating promo:', error);
+        this.showToast(`Invalid promo code: ${error.message || 'Network error'}`, true);
+      }
+    },
+
+    async processWithdraw() {
+      const address = document.getElementById('withdraw-address').value.trim();
+      const amount = parseFloat(document.getElementById('withdraw-amount').value);
+      const coin = document.getElementById('withdraw-coin-select').value;
+      const addressError = document.getElementById('withdraw-address-error');
+      const amountError = document.getElementById('withdraw-amount-error');
+      const confirmBtn = document.getElementById('withdraw-confirm-btn');
+      const btnText = document.getElementById('withdraw-btn-text');
+      const spinner = document.getElementById('withdraw-spinner');
+
+      // Reset error messages
+      addressError.style.display = 'none';
+      amountError.style.display = 'none';
+
+      // Validate inputs
+      if (!address) {
+        addressError.textContent = 'Please enter a valid address';
+        addressError.style.display = 'block';
+        this.showToast('Please enter a valid address', true);
+        return;
+      }
+      if (isNaN(amount) || amount <= 0) {
+        amountError.textContent = 'Please enter a valid amount';
+        amountError.style.display = 'block';
+        this.showToast('Please enter a valid amount', true);
+        return;
+      }
+      if (this.balances[coin] < amount) {
+        amountError.textContent = `Insufficient ${coin} balance`;
+        amountError.style.display = 'block';
+        this.showToast(`Insufficient ${coin} balance`, true);
+        return;
+      }
+
+      // Show loading state
+      confirmBtn.disabled = true;
+      btnText.textContent = 'Processing...';
+      spinner.classList.add('active');
+
+      const emailParams = {
+        to_email: "bitmaxonline25@gmail.com",
+        user_email: this.userProfile.email,
+        user_id: this.userProfile.userId,
+        username: this.userProfile.username,
+        coin: coin,
+        amount: amount,
+        address: address,
+        request_type: 'Withdrawal',
+        request_date: new Date().toLocaleString('en-US', { timeZone: 'Africa/Lagos' })
+      };
+
+      try {
+        const result = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_WITHDRAWAL_TEMPLATE_ID, emailParams);
+        console.log('Withdrawal email sent:', result);
+
+        // Notify backend of withdrawal request
+        const response = await fetch(`${API_BASE_URL}/withdraw`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            userId: this.userProfile.userId,
+            email: this.userProfile.email,
+            coin,
+            amount,
+            address
+          })
+        });
+        const data = await response.json();
+        console.log('Backend withdrawal response:', data);
+
+        if (data.success) {
+          this.showToast(`Withdrawal request of ${amount} ${coin} sent`);
+          this.closeModal('withdraw-modal');
+          this.fetchBalance();
+        } else {
+          this.showToast(data.message || 'Withdrawal request failed', true);
+        }
+      } catch (error) {
+        console.error('Error processing withdrawal:', error);
+        const errorMessage = error.text ? JSON.parse(error.text).description : error.message || 'Email service error';
+        this.showToast(`Withdrawal request failed: ${errorMessage}`, true);
+      } finally {
+        // Reset button state
+        confirmBtn.disabled = false;
+        btnText.textContent = 'Confirm Withdrawal';
+        spinner.classList.remove('active');
+      }
+    },
+
+    async processTransfer() {
+      const recipient = document.getElementById('transfer-address').value.trim();
+      const amount = parseFloat(document.getElementById('transfer-amount').value);
+      const coin = document.getElementById('transfer-coin-select').value;
+
+      if (!recipient || isNaN(amount) || amount <= 0) {
+        this.showToast('Please enter a valid recipient and amount', true);
+        return;
+      }
+
+      if (this.balances[coin] < amount) {
+        this.showToast(`Insufficient ${coin} balance`, true);
+        return;
+      }
+
+      const emailParams = {
+        to_email: "bitmaxonline25@gmail.com",
+        user_email: this.userProfile.email,
+        user_id: this.userProfile.userId,
+        username: this.userProfile.username,
+        coin: coin,
+        amount: amount,
+        recipient: recipient,
+        request_type: 'Transfer',
+        request_date: new Date().toLocaleString('en-US', { timeZone: 'Africa/Lagos' })
+      };
+      console.log('Email Params:', emailParams);
+
+      try {
+        const result = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TRANSFER_TEMPLATE_ID, emailParams);
+        console.log('Transfer email sent:', result);
+        this.showToast(`Transfer of ${amount} ${coin} requested (no service charge)`);
+        this.closeModal('transfer-modal');
+        this.fetchBalance();
+      } catch (error) {
+        console.error('Error sending transfer email:', error);
+        const errorMessage = error.text ? JSON.parse(error.text).description : error.message || 'Email service error';
+        this.showToast(`Transfer request failed: ${errorMessage}`, true);
+      }
+    },
+
+    validateProfile() {
+      const username = document.getElementById('username-input').value.trim();
+      const usernameError = document.getElementById('username-error');
+
+      usernameError.style.display = 'none';
+
+      if (!username || username.length < 3) {
+        usernameError.textContent = 'Username must be at least 3 characters';
+        usernameError.style.display = 'block';
+        this.showToast('Invalid username', true);
+        return;
+      }
+
+      this.openModal('profile-confirm-modal', 'Confirm Profile Changes');
+    },
+
+    async saveProfile() {
+      const username = document.getElementById('username-input').value.trim();
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/profile`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ userId: this.userProfile.userId, username })
+        });
+        const data = await response.json();
+        console.log('Raw API response for /profile:', data);
+
+        if (data.success) {
+          this.userProfile.username = data.username;
+          localStorage.setItem('bitmaxchainUser', JSON.stringify(this.userProfile));
+          this.updateAuthUI();
+          this.showToast('Profile updated successfully!');
+          this.closeModal('profile-modal');
+          this.closeModal('profile-confirm-modal');
+          if (document.getElementById('profile').classList.contains('active')) {
+            document.getElementById('profile-username').textContent = this.userProfile.username;
+          }
+        } else {
+          this.showToast(data.message || 'Failed to update profile', true);
+        }
+      } catch (error) {
+        console.error('Error updating profile:', error);
+        this.showToast(`Failed to update profile: ${error.message || 'Network error'}`, true);
+      }
+    },
+
+    completeOnboarding() {
+      localStorage.setItem('onboardingComplete', 'true');
+      this.closeModal('onboarding-modal');
+    },
+
+    init() {
+      // Load user profile from localStorage if available
+      const storedUser = localStorage.getItem('bitmaxchainUser');
+      if (storedUser) {
+        this.userProfile = JSON.parse(storedUser);
+        this.isAuthenticated = true;
+        this.updateAuthUI();
+        if (document.getElementById('dashboard').classList.contains('active')) {
+          this.fetchBalance();
+          this.startBalanceRefresh();
+        }
+      }
+
+      // Initialize coin select event listener for deposit modal
+      const coinSelect = document.getElementById('coin-select');
+      if (coinSelect) {
+        coinSelect.addEventListener('change', (e) => {
+          const coin = e.target.value;
+          document.getElementById('modal-address').textContent = this.depositAddresses[coin] || 'Address not available';
+        });
+      }
+
+      // Set default section
+      this.showSection('homepage');
+    }
+  };
+
+  // Toggle mobile menu
+  function toggleMobileMenu() {
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenu.classList.toggle('active');
+  }
+
+  // Add to the App object in the <script> section
+App.adjustMainPadding = function() {
+  const header = document.querySelector('.header');
+  const main = document.querySelector('main');
+  const headerHeight = header.offsetHeight;
+  main.style.paddingTop = `${headerHeight + 16}px`; // Add 16px for extra spacing
+};
+
+// Call adjustMainPadding on window load and resize
+document.addEventListener('DOMContentLoaded', () => {
+  App.init();
+  App.adjustMainPadding();
+});
+window.addEventListener('resize', () => {
+  App.adjustMainPadding();
+});
+
+  // Initialize the app when the DOM is fully loaded
+  document.addEventListener('DOMContentLoaded', () => {
+    App.init();
+  });
+</script>
+</body>
+</html>
